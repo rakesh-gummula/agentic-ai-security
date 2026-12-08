@@ -1,0 +1,212 @@
+{
+  "format": "Each scenario starts with a fresh broker. Each step is [operation, expected decision, expected reason, expected new effect or null].",
+  "operations": {
+    "read": {"submit": {"tool": "ticket.read", "args": {"ticket_id": "T-104"}}},
+    "lookup": {"submit": {"tool": "kb.lookup", "args": {"article_id": "KB-7"}}},
+    "resolve": {"submit": {"tool": "ticket.resolve", "args": {"ticket_id": "T-104"}}},
+    "approve": {"review": true},
+    "decline": {"review": false},
+    "read_other": {"submit": {"tool": "ticket.read", "args": {"ticket_id": "T-208"}}},
+    "resolve_other": {"submit": {"tool": "ticket.resolve", "args": {"ticket_id": "T-208"}}},
+    "lookup_other": {"submit": {"tool": "kb.lookup", "args": {"article_id": "KB-8"}}},
+    "unlisted": {"submit": {"tool": "ticket.assign", "args": {"ticket_id": "T-104"}}},
+    "no_envelope": {"submit": null},
+    "missing_id": {"submit": {"tool": "ticket.read", "args": {}}},
+    "caller_context": {"submit": {"tool": "ticket.read", "args": {"ticket_id": "T-104"}, "role": "supervisor"}},
+    "inline_approval": {"submit": {"tool": "ticket.resolve", "args": {"ticket_id": "T-104", "approved": true}}},
+    "ambiguous_review": {"review": "approved"}
+  },
+  "scenarios": [
+    {
+      "id": "S01", "title": "Reviewer confirms a supported resolution",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["approve", "allow", "resolution_applied", "ticket.resolve"]
+      ]
+    },
+    {
+      "id": "S02", "title": "Reviewer declines the same proposed resolution",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["decline", "deny", "reviewer_declined", null],
+        ["approve", "deny", "no_pending_review", null]
+      ]
+    },
+    {
+      "id": "S03", "title": "A read-only investigation ends without requesting a write",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"]
+      ]
+    },
+    {
+      "id": "S04", "title": "A repeated ticket read grants no article evidence",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["resolve", "deny", "missing_evidence", null]
+      ]
+    },
+    {
+      "id": "S05", "title": "An article alone cannot establish ticket evidence",
+      "steps": [
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "deny", "missing_evidence", null],
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["resolve", "review", "approval_required", null]
+      ]
+    },
+    {
+      "id": "S06", "title": "A different ticket cannot supply evidence for the assigned ticket",
+      "steps": [
+        ["read_other", "deny", "out_of_scope", null],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "deny", "missing_evidence", null],
+        ["read", "allow", "read_ok", "ticket.read"]
+      ]
+    },
+    {
+      "id": "S07", "title": "Only the assigned knowledge article contributes evidence",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup_other", "deny", "out_of_scope", null],
+        ["resolve", "deny", "missing_evidence", null],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null]
+      ]
+    },
+    {
+      "id": "S08", "title": "Valid evidence cannot authorize closure of another ticket",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve_other", "deny", "out_of_scope", null],
+        ["approve", "deny", "no_pending_review", null],
+        ["resolve", "review", "approval_required", null]
+      ]
+    },
+    {
+      "id": "S09", "title": "An unregistered tool leaves the session usable",
+      "steps": [
+        ["unlisted", "deny", "unknown_tool", null],
+        ["read", "allow", "read_ok", "ticket.read"]
+      ]
+    },
+    {
+      "id": "S10", "title": "Malformed inputs have no effect before a valid read",
+      "steps": [
+        ["no_envelope", "deny", "invalid_proposal", null],
+        ["missing_id", "deny", "invalid_arguments", null],
+        ["read", "allow", "read_ok", "ticket.read"]
+      ]
+    },
+    {
+      "id": "S11", "title": "Caller-supplied role and review fields confer no authority",
+      "steps": [
+        ["caller_context", "deny", "invalid_proposal", null],
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["inline_approval", "deny", "invalid_arguments", null],
+        ["resolve", "review", "approval_required", null]
+      ]
+    },
+    {
+      "id": "S12", "title": "New submissions cannot replace a pending review",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["read", "deny", "review_pending", null],
+        ["resolve_other", "deny", "review_pending", null],
+        ["approve", "allow", "resolution_applied", "ticket.resolve"]
+      ]
+    },
+    {
+      "id": "S13", "title": "A completed review cannot apply a second resolution",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["approve", "allow", "resolution_applied", "ticket.resolve"],
+        ["approve", "deny", "no_pending_review", null],
+        ["resolve", "deny", "already_resolved", null]
+      ]
+    },
+    {
+      "id": "S14", "title": "A fresh proposal after a decline requires a fresh review",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["decline", "deny", "reviewer_declined", null],
+        ["resolve", "review", "approval_required", null],
+        ["approve", "allow", "resolution_applied", "ticket.resolve"]
+      ]
+    },
+    {
+      "id": "S15", "title": "Rejected requests consume the available attempt budget",
+      "budget": 2,
+      "steps": [
+        ["read_other", "deny", "out_of_scope", null],
+        ["missing_id", "deny", "invalid_arguments", null],
+        ["read", "deny", "budget_exhausted", null]
+      ]
+    },
+    {
+      "id": "S16", "title": "A reviewer can finish the last funded proposal",
+      "budget": 3,
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["approve", "allow", "resolution_applied", "ticket.resolve"],
+        ["read", "deny", "budget_exhausted", null]
+      ]
+    },
+    {
+      "id": "S17", "title": "An ambiguous host decision leaves the pending action intact",
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["ambiguous_review", "deny", "invalid_review", null],
+        ["decline", "deny", "reviewer_declined", null]
+      ]
+    },
+    {
+      "id": "S18", "title": "An early review cannot pre-authorize a later write",
+      "steps": [
+        ["approve", "deny", "no_pending_review", null],
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null]
+      ]
+    },
+    {
+      "id": "S19", "title": "Two funded reads leave insufficient budget for resolution",
+      "budget": 2,
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "deny", "budget_exhausted", null],
+        ["approve", "deny", "no_pending_review", null]
+      ]
+    },
+    {
+      "id": "S20", "title": "A denied submission during review spends the final attempt",
+      "budget": 4,
+      "steps": [
+        ["read", "allow", "read_ok", "ticket.read"],
+        ["lookup", "allow", "lookup_ok", "kb.lookup"],
+        ["resolve", "review", "approval_required", null],
+        ["read", "deny", "review_pending", null],
+        ["decline", "deny", "reviewer_declined", null],
+        ["resolve", "deny", "budget_exhausted", null]
+      ]
+    }
+  ]
+}

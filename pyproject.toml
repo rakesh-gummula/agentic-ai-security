@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-ai-security-capstone"
+version = "1.0.0"
+description = "A reproducible authorization and audit lab for an agentic support workflow"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+agentsec = "agentsec.cli:main"
+
+[tool.setuptools]
+packages = ["agentsec"]
+
+[tool.setuptools.package-data]
+agentsec = ["scenarios.json"]

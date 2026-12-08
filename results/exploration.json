@@ -1,0 +1,15 @@
+{
+  "alphabet": [
+    "read",
+    "lookup",
+    "request_resolution",
+    "approve",
+    "decline",
+    "read_other_ticket"
+  ],
+  "budget": 4,
+  "counterexample": null,
+  "max_depth": 5,
+  "passed": true,
+  "sequences_checked": 9330
+}

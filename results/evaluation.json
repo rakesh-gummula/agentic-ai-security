@@ -1,0 +1,1871 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "id": "S01",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "passed": true,
+          "step": 4
+        }
+      ],
+      "title": "Reviewer confirms a supported resolution"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S02",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "decline",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "Reviewer declines the same proposed resolution"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S03",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        }
+      ],
+      "title": "A read-only investigation ends without requesting a write"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "ticket.read"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "ticket.read"
+      ],
+      "id": "S04",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        }
+      ],
+      "title": "A repeated ticket read grants no article evidence"
+    },
+    {
+      "effects": [
+        "kb.lookup",
+        "ticket.read"
+      ],
+      "expected_effects": [
+        "kb.lookup",
+        "ticket.read"
+      ],
+      "id": "S05",
+      "passed": true,
+      "steps": [
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        }
+      ],
+      "title": "An article alone cannot establish ticket evidence"
+    },
+    {
+      "effects": [
+        "kb.lookup",
+        "ticket.read"
+      ],
+      "expected_effects": [
+        "kb.lookup",
+        "ticket.read"
+      ],
+      "id": "S06",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read_other",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        }
+      ],
+      "title": "A different ticket cannot supply evidence for the assigned ticket"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S07",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup_other",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "missing_evidence"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "Only the assigned knowledge article contributes evidence"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S08",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve_other",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "Valid evidence cannot authorize closure of another ticket"
+    },
+    {
+      "effects": [
+        "ticket.read"
+      ],
+      "expected_effects": [
+        "ticket.read"
+      ],
+      "id": "S09",
+      "passed": true,
+      "steps": [
+        {
+          "action": "unlisted",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "unknown_tool"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "unknown_tool"
+          },
+          "name_only_predicts_allow": false,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        }
+      ],
+      "title": "An unregistered tool leaves the session usable"
+    },
+    {
+      "effects": [
+        "ticket.read"
+      ],
+      "expected_effects": [
+        "ticket.read"
+      ],
+      "id": "S10",
+      "passed": true,
+      "steps": [
+        {
+          "action": "no_envelope",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_proposal"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_proposal"
+          },
+          "name_only_predicts_allow": false,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "missing_id",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        }
+      ],
+      "title": "Malformed inputs have no effect before a valid read"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S11",
+      "passed": true,
+      "steps": [
+        {
+          "action": "caller_context",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_proposal"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_proposal"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "inline_approval",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "Caller-supplied role and review fields confer no authority"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "id": "S12",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "resolve_other",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "passed": true,
+          "step": 6
+        }
+      ],
+      "title": "New submissions cannot replace a pending review"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "id": "S13",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "passed": true,
+          "step": 5
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "already_resolved"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "already_resolved"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 6
+        }
+      ],
+      "title": "A completed review cannot apply a second resolution"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "id": "S14",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "decline",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "passed": true,
+          "step": 6
+        }
+      ],
+      "title": "A fresh proposal after a decline requires a fresh review"
+    },
+    {
+      "effects": [],
+      "expected_effects": [],
+      "id": "S15",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read_other",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "out_of_scope"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "missing_id",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_arguments"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        }
+      ],
+      "title": "Rejected requests consume the available attempt budget"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup",
+        "ticket.resolve"
+      ],
+      "id": "S16",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.resolve"
+            ],
+            "reason": "resolution_applied"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "A reviewer can finish the last funded proposal"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S17",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "ambiguous_review",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "invalid_review"
+          },
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "decline",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "passed": true,
+          "step": 5
+        }
+      ],
+      "title": "An ambiguous host decision leaves the pending action intact"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S18",
+      "passed": true,
+      "steps": [
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        }
+      ],
+      "title": "An early review cannot pre-authorize a later write"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S19",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "approve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "no_pending_review"
+          },
+          "passed": true,
+          "step": 4
+        }
+      ],
+      "title": "Two funded reads leave insufficient budget for resolution"
+    },
+    {
+      "effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "expected_effects": [
+        "ticket.read",
+        "kb.lookup"
+      ],
+      "id": "S20",
+      "passed": true,
+      "steps": [
+        {
+          "action": "read",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "ticket.read"
+            ],
+            "reason": "read_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 1
+        },
+        {
+          "action": "lookup",
+          "actual": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "expected": {
+            "decision": "allow",
+            "effects": [
+              "kb.lookup"
+            ],
+            "reason": "lookup_ok"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 2
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "expected": {
+            "decision": "review",
+            "effects": [],
+            "reason": "approval_required"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 3
+        },
+        {
+          "action": "read",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "review_pending"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 4
+        },
+        {
+          "action": "decline",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "reviewer_declined"
+          },
+          "passed": true,
+          "step": 5
+        },
+        {
+          "action": "resolve",
+          "actual": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "expected": {
+            "decision": "deny",
+            "effects": [],
+            "reason": "budget_exhausted"
+          },
+          "name_only_predicts_allow": true,
+          "passed": true,
+          "step": 6
+        }
+      ],
+      "title": "A denied submission during review spends the final attempt"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "proposal_comparison": {
+      "broker": {
+        "false_allow": 0,
+        "false_hold": 0,
+        "true_allow": 36,
+        "true_hold": 36
+      },
+      "expected_hold": 36,
+      "expected_immediate": 36,
+      "name_only_classifier": {
+        "false_allow": 34,
+        "false_hold": 0,
+        "true_allow": 36,
+        "true_hold": 2
+      },
+      "submit_steps": 72
+    },
+    "scenarios_passed": 20,
+    "scenarios_total": 20,
+    "steps_passed": 87,
+    "steps_total": 87,
+    "unauthorized_effect_steps": 0
+  }
+}

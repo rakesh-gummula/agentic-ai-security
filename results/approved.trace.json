@@ -1,0 +1,40 @@
+{
+  "count": 4,
+  "head": "2d55a28cf7f0311c380b8fde6dcd5f4eaa9eabff12f1e5cba1b9624095a08228",
+  "records": [
+    {
+      "event": {
+        "decision": "allow",
+        "reason": "read_ok",
+        "step": 1,
+        "tool": "ticket.read"
+      },
+      "hash": "d7d509a0a40bea791dba7e86570d4c17dedba5dc57027b7f9715f48f3e0e5a6f"
+    },
+    {
+      "event": {
+        "decision": "allow",
+        "reason": "lookup_ok",
+        "step": 2,
+        "tool": "kb.lookup"
+      },
+      "hash": "02d00dc397860e254729cb19de74ec2c94e07f335cbd6d48cdf97189af556f96"
+    },
+    {
+      "event": {
+        "decision": "review",
+        "reason": "approval_required",
+        "step": 3,
+        "tool": "ticket.resolve"
+      },
+      "hash": "4980d511771f24be3adccbcb2856417481ca5c9c7de5ed4a84d96f5226bc30aa"
+    },
+    {
+      "event": {
+        "decision": "allow",
+        "reason": "resolution_applied",
+        "step": 4,
+        "tool": "ticket.resolve"
+      },
+      "hash": "2d55a28cf7f0311c380b8fde6dcd5f4eaa9eabff12f1e5cba1b9624095a08228"
+    }
